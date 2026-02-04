@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>SONAI Chat Bot</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#e5ddd5;
+    font-family:Arial;
+}
+.chat{
+    width:350px;
+    height:550px;
+    background:white;
+    display:flex;
+    flex-direction:column;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,.3);
+}
+.top{
+    background:#075e54;
+    color:white;
+    padding:12px;
+    text-align:center;
+    font-weight:bold;
+}
+.messages{
+    flex:1;
+    padding:10px;
+    overflow-y:auto;
+    background:#ece5dd;
+}
+.msg{
+    padding:8px 12px;
+    margin-bottom:8px;
+    border-radius:8px;
+    max-width:75%;
+    font-size:14px;
+}
+.user{
+    background:#dcf8c6;
+    margin-left:auto;
+}
+.bot{
+    background:white;
+}
+.bottom{
+    display:flex;
+    padding:8px;
+    background:#f0f0f0;
+}
+input{
+    flex:1;
+    padding:8px;
+    border-radius:20px;
+    border:1px solid #ccc;
+}
+button{
+    margin-left:8px;
+    padding:8px 14px;
+    border:none;
+    border-radius:50%;
+    background:#075e54;
+    color:white;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="chat">
+    <div class="top">🩵 SONAI</div>
+
+    <div class="messages" id="chat"></div>
+
+    <div class="bottom">
+        <input id="msg" placeholder="Type here..." />
+        <button onclick="send()">➤</button>
+    </div>
+</div>
+
+<script>
+var chat = document.getElementById("chat");
+var input = document.getElementById("msg");
+
+var replies = [
+    "Bol 🙂",
+    "Ki korchis?",
+    "Kichu na 😅",
+    "Hmm",
+    "A66a",
+    "🙄",
+    "😒",
+    "Good night 😴",
+    "Okay bye",
+    "Porchis naki?",
+    "Moja korchis?",
+    "Python valo lage 🤓",
+    "Computer amar favourite",
+    "Ghum pachhe 🫩",
+    "Valo kore por",
+    "Emni bollam",
+    "Oi 😏"
+];
+
+function add(text, cls){
+    var div = document.createElement("div");
+    div.className = "msg " + cls;
+    div.innerText = text;
+    chat.appendChild(div);
+    chat.scrollTop = chat.scrollHeight;
+}
+
+function send(){
+    var text = input.value;
+    if(text === "") return;
+
+    add(text,"user");
+    input.value = "";
+
+    setTimeout(function(){
+        var r = replies[Math.floor(Math.random()*replies.length)];
+        add(r,"bot");
+    },500);
+}
+
+input.addEventListener("keydown", function(e){
+    if(e.key === "Enter"){
+        send();
+    }
+});
+</script>
+
+</body>
+</html>
